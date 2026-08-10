@@ -1,137 +1,140 @@
 <div align="center">
-  <br />
-    <a href="https://youtu.be/14RP8liACqo" target="_blank">
-      <img src="public/readme/readme-hero.webp" alt="Project Banner">
-    </a>
-  <br />
 
-  <div>
+# ArchFlow-AI
 
-<img src="https://img.shields.io/badge/-Next.js-black?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-<img src="https://img.shields.io/badge/-Typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/-Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-<img src="https://img.shields.io/badge/-shadcn/ui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" /><br/>
+**Describe it. Watch it architect itself. Ship the spec.**
 
-<img src="https://img.shields.io/badge/-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" />
-<img src="https://img.shields.io/badge/-PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/-Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white" /><br/>
+An AI-powered, real-time collaborative system-architecture builder.
+Prompt a Gemini agent to draw your system on a shared canvas, refine it
+live with your team, and export a production-grade technical
+specification — all in one click.
 
-<img src="https://img.shields.io/badge/Trigger.dev-22c55e?style=for-the-badge&logo=triggerdotdev&logoColor=white" />
-<img src="https://img.shields.io/badge/-Liveblocks-050505?style=for-the-badge&logo=liveblocks&logoColor=white" />
-<img src="https://img.shields.io/badge/-CodeRabbit-orange?style=for-the-badge&logo=coderabbit&logoColor=white" />
+![logo](image.png)
 
-  </div>
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)
+![Liveblocks](https://img.shields.io/badge/Liveblocks-Realtime-8B5CF6?logo=liveblocks&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![Trigger.dev](https://img.shields.io/badge/Trigger.dev-Background_Jobs-5334B5)
+![Clerk](https://img.shields.io/badge/Clerk-Auth-6C47FF)
+![Gemini](https://img.shields.io/badge/Google_Gemini-Agent-4285F4?logo=google&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-  <h3 align="center">AI-Powered Collaborative System Architect</h3>
+[Getting Started](#getting-started) • [Features](#features) • [How It Works](#how-it-works) • [Tech Stack](#tech-stack) • [Contributing](#contributing)
 
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/watch?v=XUkNR-JfHwo" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
 </div>
 
-## 📋 <a name="table">Table of Contents</a>
+---
 
-1. ✨ [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Assets](#links)
-6. 🚀 [More](#more)
+## Overview
 
-## 🚨 Tutorial
+**ArchFlow-AI** is an agentic planning workspace for software teams. Submit a
+natural-language prompt — *"Design a scalable e-commerce backend"* — and an
+autonomous AI architect places nodes and edges onto a shared React Flow canvas
+in real time. Your team watches the system take shape live, jumps in to refine
+it together, and when the design is right, a second AI task converts the visual
+graph into a comprehensive, multi-page Markdown technical specification ready
+to download and share.
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>.
+No more whiteboard screenshots. No more stale diagrams.
+One living source of truth — from idea to spec.
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+## Features
 
-<a href="https://youtu.be/14RP8liACqo" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+### AI Architect Agent
+- **Natural language → architecture** — Gemini autonomously places and connects nodes in real time.
+- Runs as a **Trigger.dev** background job via the **Liveblocks Node.js SDK** — the canvas draws itself while you watch.
 
-## <a name="introduction">✨ Introduction</a>
+### Real-Time Multiplayer Canvas
+- Fully synchronized node/edge state across every connected client.
+- **Live cursors** and **presence avatars** for the whole team.
 
-Ghost Arc is an agentic planning application built for software teams. A user submits a natural-language prompt (e.g., "Design a scalable e-commerce backend") and a Google Gemini-powered AI agent autonomously places nodes and edges onto a shared React Flow canvas in real-time. Human teammates can watch the AI build the diagram live, then jump in to collaboratively refine it. Once the team is satisfied, a second AI background task converts the visual graph into a comprehensive, multi-page Markdown technical specification that can be downloaded directly from the app.
+### Rich Node Editing
+- Double-click for **inline label editing**.
+- Drag-to-resize via `NodeResizer`.
+- **12-color swatch palette** in a floating `NodeToolbar` — synced instantly.
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
+### AI Spec Generation
+- One click transforms the current graph into a detailed, **multi-page Markdown technical spec**.
+- Every project stores **multiple spec versions**.
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
+### Storage & Downloads
+- Spec metadata in **PostgreSQL (Prisma)**; content on disk at `data/specs/{projectId}/{specId}.md`.
+- Dedicated **download API route** for every generated spec.
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
+### Projects & Sharing
+- Slide-in project sidebar; slugs **auto-generate room IDs**; active room highlighted.
+- **One-click share URL** with a "Copied" confirmation.
 
-- **[Next.js](https://nextjs.org/)** is a production-ready React framework that offers server-side rendering, static site generation, and powerful routing features. It streamlines the development of full-stack web applications by providing a comprehensive ecosystem for performance optimization, data fetching, and API development.
+### Reliability & Auth
+- **Clerk** authentication with global `clerkMiddleware` route protection.
+- Liveblocks tokens issued to authenticated users only.
+- **Debounced canvas auto-save** (3 s of inactivity) to `data/canvas/{projectId}.json`.
 
-- **[React](https://react.dev/)** is a popular JavaScript library for building declarative and component-based user interfaces. It excels at creating reusable UI components and efficient state management, making it the standard choice for building dynamic and interactive single-page applications.
+## How It Works
 
-- **[TypeScript](https://www.typescriptlang.org/)** is a strongly typed superset of JavaScript that adds static type definitions to your code. It significantly improves developer productivity and code reliability by catching errors during development, enhancing IDE support, and facilitating maintainability in large-scale projects.
-
-- **[Liveblocks](https://jsm.dev/ghost-liveblocks)** is a real-time collaboration infrastructure that enables developers to build multiplayer experiences. It provides robust APIs for presence, shared state, and text synchronization, allowing you to easily add collaborative features like cursors, whiteboard tools, and shared document editing to your apps.
-
-- **[Clerk](https://jsm.dev/ghost-clerk)** is a specialized authentication and user management platform for React and Next.js. It offers drop-in pre-built components for sign-in, sign-up, and profile management, while handling complex requirements like session management, multi-factor authentication, and organization hierarchies out of the box.
-
-- **[Trigger.dev](https://jsm.dev/ghost-triggerdev)** is an open-source platform for orchestrating long-running background jobs and workflows. It allows developers to define jobs directly in their code that respond to webhooks, schedules, or events, handling retries, delays, and state management without the need for complex infrastructure.
-
-- **[Prisma ORM](https://www.prisma.io/)** is a next-generation ORM for Node.js and TypeScript that simplifies database interactions. By providing a type-safe client generated from your schema, it makes querying your database intuitive, readable, and highly efficient, effectively eliminating common SQL-related runtime errors.
-
-- **[PostgreSQL](https://www.postgresql.org/)** is an advanced, open-source object-relational database system widely recognized for its reliability, extensibility, and standard compliance. It provides the persistent storage layer for your application, supporting complex queries, transactional integrity, and large-scale data handling.
-
-- **[Tailwind CSS](https://tailwindcss.com/)** is a utility-first CSS framework that enables rapid custom UI development. By utilizing low-level utility classes directly in your markup, it removes the need to switch between CSS and HTML files, allowing for highly consistent and responsive design systems.
-
-- **[shadcn/ui](https://ui.shadcn.com/)** is a collection of beautifully designed, accessible, and re-usable UI components that you can copy and paste directly into your projects. Built on top of Radix UI and Tailwind CSS, it grants you full control over your component code, avoiding the bloat of traditional component libraries.
-
-- **[CodeRabbit](https://jsm.dev/ghost-coderabbit)** is an AI-powered code review assistant that automates pull request analysis. It provides line-by-line feedback, suggests code improvements, summarizes changes, and helps maintain high code quality by integrating seamlessly into your git-based development workflow.
-
-## <a name="features">🔋 Features</a>
-
-👉 **AI Architecture Agent**: Submit a plain-English prompt; Gemini draws nodes and edges onto the live canvas in real-time via Trigger.dev background tasks and the Liveblocks Node.js SDK.
-
-👉 **Multiplayer Canvas**: Full real-time collaboration powered by Liveblocks: synchronized node/edge state, live cursor positions, and presence avatars for every connected user.
-
-👉 **Custom Canvas Nodes**: Double-click to edit node labels inline; select to resize with NodeResizer; choose from 12 colour swatches via a floating NodeToolbar — all synced across clients instantly.
-
-👉 **AI Spec Generation**: One click converts the current graph into a detailed Markdown technical specification using a second Gemini-powered Trigger.dev task.
-
-👉 **Multi-Spec Storage**: Each project stores multiple specs. Metadata lives in PostgreSQL (Prisma); content is stored as Markdown files on disk (`data/specs/{projectId}/{specId}.md`).
-
-👉 **Downloadable Specs**: Every generated spec is available via a dedicated download API route.
-
-👉 **Clerk Authentication**: Global route protection via `clerkMiddleware`; Liveblocks tokens are only issued to authenticated users.
-
-👉 **Auto-Save Canvas**: The canvas state is debounced-saved to `data/canvas/{projectId}.json` every 3 seconds of inactivity.
-
-👉 **Project Management**: Create projects from a slide-in sidebar; project slugs auto-generate room IDs; the active room is highlighted.
-
-👉 **Share**: One-click URL copy with a 1.5 s "Copied" confirmation.
-
-And many more, including code architecture and reusability.
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
-
-```bash
-git clone https://github.com/adrianhajdin/ghost-ai.git
-cd ghost-ai
+```
+┌──────────┐    ┌─────────────┐    ┌──────────────┐    ┌───────────────┐
+│  Prompt  │───►│ Trigger.dev │───►│ Gemini Agent │───►│  Live Canvas  │
+└──────────    └─────────────    └──────────────    └──────────────┘
+                                                               │
+┌──────────┐    ┌─────────────┐    ┌──────────────┐    ┌───────▼───────┐
+│ Download │◄───│  Markdown   │◄───│ Spec Writer  │◄───│ Team Refines  │
+│   .md    │    │    Spec     │    │   (Gemini)   │    │ (multiplayer) │
+└──────────┘    └─────────────┘    └──────────────┘    └───────────────┘
 ```
 
-**Installation**
+1. **Prompt** — describe your system in plain English in the AI Workspace.
+2. **Architect** — a Trigger.dev background task drives Gemini to stream nodes/edges into the room via the Liveblocks server SDK.
+3. **Collaborate** — humans and AI share the same canvas: cursors, presence, and edits sync in real time.
+4. **Specify** — a second Gemini task reads the finalized graph and writes a multi-page Markdown spec.
+5. **Ship** — download the spec or copy a share link for your team.
 
-Install the project dependencies using npm:
+## Screenshots
+
+<!-- TODO: replace with your own assets -->
+| AI Architect | Multiplayer Canvas | Spec Generation |
+|:---:|:---:|:---:|
+| ![AI Architect](./public/screenshots/architect.png) | ![Canvas](./public/screenshots/canvas.png) | ![Specs](./public/screenshots/specs.png) |
+
+## Tech Stack
+
+| Layer           | Technology |
+|-----------------|------------|
+| Framework       | [Next.js](https://nextjs.org) (App Router) |
+| UI              | [React](https://react.dev) · [Tailwind CSS](https://tailwindcss.com) · [shadcn/ui](https://ui.shadcn.com) |
+| Canvas          | [React Flow](https://reactflow.dev) (`NodeResizer`, `NodeToolbar`) |
+| Realtime        | [Liveblocks](https://liveblocks.io) — shared state, presence, live cursors |
+| AI              | [Google Gemini](https://ai.google.dev) |
+| Background Jobs | [Trigger.dev](https://trigger.dev) |
+| Auth            | [Clerk](https://clerk.com) |
+| Database        | [PostgreSQL](https://www.postgresql.org) + [Prisma](https://www.prisma.io) |
+| Language        | [TypeScript](https://www.typescriptlang.org) |
+| Code Review     | [CodeRabbit](https://coderabbit.ai) |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js **18+**
+- PostgreSQL **14+**
+- API keys: [Clerk](https://dashboard.clerk.com) · [Liveblocks](https://liveblocks.io/dashboard) · [Trigger.dev](https://cloud.trigger.dev) · [Google AI Studio](https://aistudio.google.com/apikey)
+
+### 1. Clone & Install
 
 ```bash
+git clone https://github.com/<your-username>/ghost-ai.git
+cd ghost-ai
 npm install
 ```
 
-**Set Up Environment Variables**
+### 2. Configure Environment
 
-Create a new file named `.env` in the root of your project and add the following content:
+```bash
+cp .env.example .env
+```
 
 ```env
 # Clerk
@@ -140,7 +143,8 @@ CLERK_SECRET_KEY=
 NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
 NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
 
-LIVEBLOCKS_SECRET_KEY=
+
+LIVEBLOCKS_SECRET_KEY= 
 
 TRIGGER_SECRET_KEY=
 NEXT_PUBLIC_TRIGGER_PUBLIC_API_KEY=
@@ -159,82 +163,100 @@ GEMINI_SPEC_MODEL=
 APP_URL=http://localhost:3000
 ```
 
-Replace the placeholder values with your real credentials. You can get these by signing up at: [**Clerk**](https://jsm.dev/ghost-clerk), [**Liveblocks**](https://jsm.dev/ghost-liveblocks), [**Trigger.dev**](https://jsm.dev/ghost-triggerdev), [**Google AI Studio**](https://aistudio.google.com/).
+### 3. Prepare the Database
 
-**Running the Project**
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
+
+### 4. Start Trigger.dev (separate terminal)
+
+```bash
+npm run dev:trigger   # or: npx trigger.dev@latest dev
+```
+
+### 5. Run the App
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
-
-**Run Trigger.dev (Background Tasks)**
-
-In a second terminal, start the Trigger.dev dev worker so background AI tasks execute locally:
-
-```bash
-npx trigger.dev@latest dev
-```
-
-## Available Scripts
-
-| Command                   | Description                           |
-| ------------------------- | ------------------------------------- |
-| `npm run dev`             | Start Next.js development server      |
-| `npm run build`           | Build for production                  |
-| `npm run start`           | Start production server               |
-| `npm run lint`            | Run ESLint                            |
-| `npm run prisma:generate` | Regenerate Prisma client              |
-| `npm run prisma:migrate`  | Create and apply a new migration      |
-| `npm run prisma:deploy`   | Apply pending migrations (production) |
-| `npm run prisma:studio`   | Open Prisma Studio GUI                |
-
----
+Open [http://localhost:3000](http://localhost:3000) — sign in, create a project,
+and tell the Ghost AI Architect what to build. 🎉
 
 ## Project Structure
 
 ```
-.
+ghost-ai/
 ├── app/
-│   ├── api/              # Next.js API routes (auth, AI, projects, specs)
-│   ├── editor/           # Canvas editor pages
-│   ├── generated/prisma/ # Auto-generated Prisma client
-│   ├── sign-in/          # Clerk sign-in page
-│   └── sign-up/          # Clerk sign-up page
+│   ├── api/
+│   │   ├── liveblocks/auth/        # Liveblocks token endpoint (Clerk-gated)
+│   │   └── specs/…/download/       # Spec download API route
+│   ├── project/[projectId]/        # Canvas room per project
+│   └── …
 ├── components/
-│   ├── editor/           # Canvas UI components (editor, sidebar, AI chat)
-│   └── ui/               # Reusable shadcn/ui primitives
-├── data/
-│   ├── canvas/           # Auto-saved React Flow graph JSON per project
-│   └── specs/            # Generated Markdown specs per project
-├── docs/                 # Project documentation
-├── hooks/                # Custom React hooks (auto-save, keyboard shortcuts)
-├── lib/                  # Shared utilities (Prisma client, Liveblocks, AI agents)
-├── prisma/               # Prisma schema and migrations
-├── trigger/              # Trigger.dev background task definitions
-│   ├── design-agent.ts   # AI canvas generation task
-│   └── generate-spec-gemini.ts  # AI spec generation task
-└── types/                # Shared TypeScript types
+│   ├── canvas/                     # Custom nodes, edges, toolbars, resizer
+│   ├── ai-workspace/               # AI Architect / Chat / Specs panels
+│   └── ui/                         # shadcn/ui primitives
+├── trigger/                        # Background jobs: architect + spec writer
+├── lib/                            # liveblocks, prisma, utils
+├── prisma/schema.prisma
+└── data/
+    ├── canvas/{projectId}.json     # Auto-saved canvas state (3 s debounce)
+    └── specs/{projectId}/{specId}.md
 ```
 
+## Scripts
 
+| Command             | Description |
+|---------------------|-------------|
+| `npm run dev`       | Start the Next.js dev server |
+| `npm run dev:trigger` | Start the Trigger.dev dev server |
+| `npm run build`     | Production build |
+| `npm start`         | Start the production server |
+| `npx prisma studio` | Browse data with Prisma Studio |
 
-## <a name="links">🔗 Assets</a>
+## Usage
 
-Assets and snippets used in the project can be found in the **[video kit](https://jsmastery.com/video-kit/f94dd75a-4d9c-4c7c-af39-6e4668389421)**.
+1. **Create a project** from the slide-in sidebar — its slug becomes the Liveblocks room ID.
+2. **Prompt the AI Architect** (e.g., *"Build a CI/CD pipeline"*) and watch nodes appear live.
+3. **Refine together** — double-click labels, resize nodes, recolor from the toolbar; teammates see every change instantly.
+4. **Generate a spec** from the Specs tab — the graph becomes a multi-page Markdown document.
+5. **Download or share** — grab the `.md` file or copy the room URL with one click.
 
-<a href="https://jsmastery.com/video-kit/f94dd75a-4d9c-4c7c-af39-6e4668389421" target="_blank">
-  <img src="public/readme/readme-videokit.webp" alt="Video Kit Banner">
-</a>
+## Roadmap
 
-## <a name="more">🚀 More</a>
+- [ ] PNG / SVG / PDF canvas export
+- [ ] Architecture versioning & visual diffs
+- [ ] Import existing repo → suggested architecture
+- [ ] Additional model providers (OpenAI, Claude)
+- [ ] Comment threads on nodes
+- [ ] Template gallery for common architectures
 
-**Advance your skills with our Pro Courses**
+See the [open issues](../../issues) for the full list.
 
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
+## Contributing
 
-<a href="https://jsm.dev/ghost-jsm" target="_blank">
-  <img src="public/readme/readme-jsmpro.webp" alt="Project Banner">
-</a>
+Contributions make the open-source world better — **any contribution is greatly appreciated.**
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request — **CodeRabbit** reviews it automatically
+
+## License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
+<div align="center">
+
+**If this project helped you, give it a ⭐ — and let the Ghost architect your next system.**
+
+Built with ❤️ by [Your Name](https://github.com/your-username) ·
+Powered by [Liveblocks](https://liveblocks.io), [Trigger.dev](https://trigger.dev), [Clerk](https://clerk.com) & [Gemini](https://ai.google.dev)
+
+</div>
