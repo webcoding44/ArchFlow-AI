@@ -252,7 +252,7 @@ export function CanvasEditor({ projectId, pendingTemplate, onTemplateImported, o
         connectionMode={ConnectionMode.Loose}
         connectionLineStyle={CONNECTION_LINE_STYLE}
         connectionLineType={ConnectionLineType.SmoothStep}
-        className="bg-bg-base"
+        className="canvas-surface bg-bg-base"
       >
         <Background
           variant={BackgroundVariant.Dots}

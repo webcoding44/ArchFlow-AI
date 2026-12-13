@@ -78,7 +78,7 @@ function RunTracker({ runId, publicToken, onTerminal }: RunTrackerProps) {
     if (!(TERMINAL_STATUSES as readonly string[]).includes(run.status)) return
     firedRef.current = true
     onTerminal(run.status, run.output)
-  }, [run?.status, run?.id, onTerminal])
+  }, [run, onTerminal])
 
   return null
 }
@@ -161,6 +161,8 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
   // Fetch specs when sidebar opens
   useEffect(() => {
     if (!isOpen) return
+    // Fetching is an external sync; fetchSpecs updates loading state while the request runs.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchSpecs()
   }, [isOpen, fetchSpecs])
 
@@ -180,10 +182,10 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
       const typedOutput = output as { summary?: string } | undefined
       const content = isSuccess
         ? (typedOutput?.summary ?? "Design applied to canvas.")
-        : "Ghost AI encountered an error. Please try again."
+        : "ArchFlow AI encountered an error. Please try again."
 
       createFeedMessage(CHAT_FEED_ID, {
-        sender: "Ghost AI",
+        sender: "ArchFlow AI",
         role: "assistant",
         content,
         timestamp: new Date().toISOString(),
@@ -301,11 +303,11 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
 
     // Write initial status to ai-status-feed
     createFeedMessage(FEED_ID, {
-      text: "Ghost AI is analyzing your request…",
+      text: "ArchFlow AI is analyzing your request…",
       status: "start",
     }).catch(() => {})
 
-    setStatusText("Ghost AI is analyzing your request…")
+    setStatusText("ArchFlow AI is analyzing your request…")
 
     try {
       const designRes = await fetch("/api/ai/design", {
@@ -332,14 +334,14 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
       setPublicToken(token)
     } catch {
       createFeedMessage(CHAT_FEED_ID, {
-        sender: "Ghost AI",
+        sender: "ArchFlow AI",
         role: "assistant",
-        content: "Failed to reach Ghost AI. Please try again.",
+        content: "Failed to reach ArchFlow AI. Please try again.",
         timestamp: new Date().toISOString(),
       }).catch(() => {})
 
       createFeedMessage(FEED_ID, {
-        text: "Ghost AI encountered an error.",
+        text: "ArchFlow AI encountered an error.",
         status: "error",
       }).catch(() => {})
 
@@ -527,7 +529,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
 
     <aside
       className={cn(
-        "fixed inset-y-3 right-3 top-15 z-40 hidden w-84 flex-col rounded-3xl border border-border-subtle bg-bg-surface/95 backdrop-blur-xl transition-transform duration-200 md:flex",
+        "fixed bottom-2 right-2 top-[4.25rem] z-40 flex w-[min(24rem,calc(100vw-1rem))] flex-col rounded-2xl border border-border-subtle bg-bg-surface/95 shadow-2xl shadow-black/30 backdrop-blur-xl transition-transform duration-200 sm:bottom-3 sm:right-3 sm:rounded-3xl",
         isOpen ? "translate-x-0" : "translate-x-[calc(100%+1rem)]"
       )}
     >
@@ -538,7 +540,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-text-primary">AI Workspace</p>
-          <p className="text-xs text-text-muted">Collaborate with Ghost AI</p>
+          <p className="text-xs text-text-muted">Architecture copilot</p>
         </div>
         {isLoading && (
           <div className="flex items-center gap-1 rounded-full bg-accent-ai/15 px-2 py-0.5 text-[10px] text-accent-ai-text">
@@ -589,7 +591,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
                     </div>
                     <div>
                       <p className="text-sm font-medium text-text-primary">
-                        Ghost AI Architect
+                        ArchFlow AI Architect
                       </p>
                       <p className="mt-1 text-xs leading-5 text-text-muted">
                         Describe your system and I&apos;ll design the architecture on the canvas.
@@ -622,8 +624,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
                       ) : (
                         <div key={msg.id} className="flex justify-end">
                           <div
-                            className="max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm font-medium text-white"
-                            style={{ backgroundColor: "#62C073" }}
+                            className="max-w-[85%] rounded-2xl rounded-br-sm bg-accent-primary px-4 py-2.5 text-sm font-medium text-bg-base"
                           >
                             {msg.content}
                           </div>
@@ -662,12 +663,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
                     size="sm"
                     onClick={handleSend}
                     disabled={!input.trim() || isLoading}
-                    className="h-7 gap-1.5 rounded-lg px-3 text-xs text-white hover:opacity-90 disabled:opacity-40"
-                    style={
-                      !isLoading && input.trim()
-                        ? { backgroundColor: "#62C073" }
-                        : undefined
-                    }
+                    className="h-7 gap-1.5 rounded-lg bg-accent-ai px-3 text-xs text-white hover:bg-accent-ai/80 disabled:opacity-40"
                   >
                     {isLoading ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
@@ -720,7 +716,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
                             )}
                           >
                             <span className="font-medium text-text-muted">
-                              {isAI ? "Ghost AI" : msg.sender}
+                              {isAI ? "ArchFlow AI" : msg.sender}
                             </span>
                             <span>{formatTime(msg.createdAt)}</span>
                           </div>
@@ -728,12 +724,11 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
                             className={cn(
                               "max-w-[85%] rounded-2xl px-3 py-2 text-xs text-text-primary",
                               isMe
-                                ? "rounded-br-sm font-medium text-white"
+                                ? "rounded-br-sm bg-accent-primary font-medium text-bg-base"
                                 : isAI
                                   ? "rounded-bl-sm border border-border-subtle bg-bg-elevated text-accent-ai-text"
                                   : "rounded-bl-sm border border-border-subtle bg-bg-elevated"
                             )}
-                            style={isMe ? { backgroundColor: "#62C073" } : undefined}
                           >
                             {msg.content}
                           </div>
@@ -747,7 +742,7 @@ export function AiSidebar({ isOpen, onClose, roomId, projectId }: AiSidebarProps
 
             {/* Error state */}
             {chatError && (
-              <div className="mx-3 mb-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+              <div className="mx-3 mb-2 rounded-lg border border-state-error/30 bg-state-error/10 px-3 py-2 text-xs text-state-error">
                 {chatError}
               </div>
             )}

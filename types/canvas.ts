@@ -12,14 +12,14 @@ export const NODE_SHAPES = [
 export type NodeShape = (typeof NODE_SHAPES)[number]
 
 export const NODE_COLORS = [
-  { fill: "#1F1F1F", text: "#EDEDED" },
-  { fill: "#10233D", text: "#52A8FF" },
-  { fill: "#2E1938", text: "#BF7AF0" },
-  { fill: "#331B00", text: "#FF990A" },
-  { fill: "#3C1618", text: "#FF6166" },
-  { fill: "#3A1726", text: "#F75F8F" },
-  { fill: "#0F2E18", text: "#62C073" },
-  { fill: "#062822", text: "#0AC7B4" },
+  { fill: "#18253A", text: "#E6EEF8" },
+  { fill: "#102B45", text: "#78C8FF" },
+  { fill: "#2C2345", text: "#C3B7FF" },
+  { fill: "#382A18", text: "#FFC978" },
+  { fill: "#3A2028", text: "#FF9CA8" },
+  { fill: "#3B2035", text: "#FFA4D4" },
+  { fill: "#173528", text: "#87E4B4" },
+  { fill: "#15343A", text: "#73DED8" },
 ] as const
 
 export const SHAPE_DEFAULTS: Record<NodeShape, { width: number; height: number }> = {

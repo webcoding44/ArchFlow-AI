@@ -5,20 +5,20 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-bg-base: #080809;
-  --color-bg-surface: #111114;
-  --color-bg-elevated: #18181c;
-  --color-bg-subtle: #1e1e23;
-  --color-border-default: #2a2a30;
-  --color-border-subtle: #3a3a42;
-  --color-text-primary: #f0f0f4;
-  --color-text-secondary: #c0c0cc;
-  --color-text-muted: #808090;
-  --color-text-faint: #505060;
-  --color-accent-primary: #27A6F5;
-  --color-accent-primary-dim: rgba(0, 200, 212, 0.12);
-  --color-accent-ai: #6457f9;
-  --color-accent-ai-text: #8b82ff;
+  --color-bg-base: #0b1020;
+  --color-bg-surface: #111a2b;
+  --color-bg-elevated: #18253a;
+  --color-bg-subtle: #202f46;
+  --color-border-default: #26364e;
+  --color-border-subtle: #344761;
+  --color-text-primary: #f3f6fc;
+  --color-text-secondary: #c0ccdc;
+  --color-text-muted: #91a2b8;
+  --color-text-faint: #708198;
+  --color-accent-primary: #38bdf8;
+  --color-accent-primary-dim: rgba(56, 189, 248, 0.12);
+  --color-accent-ai: #7668f5;
+  --color-accent-ai-text: #a69dff;
   --color-state-error: #ff4d4f;
   --color-state-success: #34d399;
   --color-state-warning: #fbbf24;
@@ -85,36 +85,52 @@
 
 /* Dark-only theme — no light mode. All variables default to dark values. */
 :root {
-  --background: #080809;
-  --foreground: #f0f0f4;
-  --card: #111114;
-  --card-foreground: #f0f0f4;
-  --popover: #18181c;
-  --popover-foreground: #f0f0f4;
-  --primary: #27A6F5;
-  --primary-foreground: #080809;
-  --secondary: #18181c;
-  --secondary-foreground: #f0f0f4;
-  --muted: #1e1e23;
-  --muted-foreground: #808090;
-  --accent: #1e1e23;
-  --accent-foreground: #f0f0f4;
+  --background: #0b1020;
+  --foreground: #f3f6fc;
+  --card: #111a2b;
+  --card-foreground: #f3f6fc;
+  --popover: #18253a;
+  --popover-foreground: #f3f6fc;
+  --primary: #38bdf8;
+  --primary-foreground: #071321;
+  --secondary: #18253a;
+  --secondary-foreground: #f3f6fc;
+  --muted: #202f46;
+  --muted-foreground: #91a2b8;
+  --accent: #202f46;
+  --accent-foreground: #f3f6fc;
   --destructive: #ff4d4f;
-  --border: #2a2a30;
-  --input: #2a2a30;
-  --ring: #27A6F5;
+  --border: #26364e;
+  --input: #26364e;
+  --ring: #38bdf8;
   --radius: 0.75rem;
-  --chart-1: #27A6F5;
-  --chart-2: #6457f9;
+  --chart-1: #38bdf8;
+  --chart-2: #7668f5;
   --chart-3: #34d399;
   --chart-4: #fbbf24;
   --chart-5: #ff4d4f;
-  --sidebar: #111114;
-  --sidebar-foreground: #f0f0f4;
-  --sidebar-primary: #27A6F5;
-  --sidebar-primary-foreground: #080809;
-  --sidebar-accent: #1e1e23;
-  --sidebar-accent-foreground: #f0f0f4;
-  --sidebar-border: #2a2a30;
-  --sidebar-ring: #27A6F5;
+  --sidebar: #111a2b;
+  --sidebar-foreground: #f3f6fc;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #071321;
+  --sidebar-accent: #202f46;
+  --sidebar-accent-foreground: #f3f6fc;
+  --sidebar-border: #26364e;
+  --sidebar-ring: #38bdf8;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { min-height: 100vh; background-image: radial-gradient(ellipse at 50% -30%, rgba(56, 189, 248, 0.08), transparent 55%); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--color-accent-primary); outline-offset: 2px; }
+  ::selection { background: rgba(56, 189, 248, 0.28); }
+  .react-flow__attribution { display: none; }
+  .canvas-surface { background-image: radial-gradient(ellipse at 48% 45%, rgba(56, 189, 248, 0.035), transparent 62%); }
+  .react-flow__controls { overflow: hidden; border: 1px solid var(--color-border-default); border-radius: 14px; background: rgba(17, 26, 43, .94); box-shadow: 0 14px 36px rgba(0,0,0,.22); }
+  .react-flow__controls-button { border-bottom-color: var(--color-border-default); background: transparent; fill: var(--color-text-secondary); }
+  .react-flow__controls-button:hover { background: var(--color-bg-elevated); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 }
